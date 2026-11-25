@@ -7,12 +7,14 @@ Summary:	Hangul input library
 Summary(pl.UTF-8):	Biblioteka wprowadzania znaków Hangul
 Name:		libhangul
 Version:	0.2.0
-Release:	2
+Release:	3
 License:	LGPL v2.1+
 Group:		Libraries
 #Source0Download: https://github.com/libhangul/libhangul/releases
 Source0:	https://github.com/libhangul/libhangul/releases/download/%{name}-%{version}/%{name}-%{version}.tar.gz
 # Source0-md5:	074d78bf2dd9da73650e26c6a2a772bc
+Patch0:		%{name}-malformed-hanja.patch
+Patch1:		%{name}-hanja-tests.patch
 URL:		https://github.com/libhangul/libhangul
 BuildRequires:	check-devel
 BuildRequires:	gettext-tools >= 0.23.1
@@ -63,6 +65,8 @@ Dokumentacja API biblioteki libhangul.
 
 %prep
 %setup -q
+%patch -P0 -p1
+%patch -P1 -p1
 
 %build
 %configure \
